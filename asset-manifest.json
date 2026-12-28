@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/simple_graph_calculator/static/css/main.045856f9.css",
+    "main.js": "/simple_graph_calculator/static/js/main.e3488268.js",
+    "static/js/453.520c19b6.chunk.js": "/simple_graph_calculator/static/js/453.520c19b6.chunk.js",
+    "index.html": "/simple_graph_calculator/index.html",
+    "main.045856f9.css.map": "/simple_graph_calculator/static/css/main.045856f9.css.map",
+    "main.e3488268.js.map": "/simple_graph_calculator/static/js/main.e3488268.js.map",
+    "453.520c19b6.chunk.js.map": "/simple_graph_calculator/static/js/453.520c19b6.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.045856f9.css",
+    "static/js/main.e3488268.js"
+  ]
+}
