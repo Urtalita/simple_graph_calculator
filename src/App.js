@@ -234,6 +234,11 @@ function App() {
   }, []);
 
   const handlePointerDown = (event) => {
+    if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) {
+      return;
+    }
+
+    event.currentTarget.setPointerCapture(event.pointerId);
     dragState.current = { active: true, lastX: event.clientX, lastY: event.clientY };
     setIsDragging(true);
   };
@@ -289,10 +294,10 @@ function App() {
       <div
         ref={stageRef}
         className={`grid-stage${isDragging ? ' dragging' : ''}`}
-        onMouseDown={handlePointerDown}
-        onMouseMove={handlePointerMove}
-        onMouseUp={handlePointerUp}
-        onMouseLeave={handlePointerUp}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
         onWheel={handleWheel}
         style={{ '--grid-offset-x': `${offsetX}px`, '--grid-offset-y': `${offsetY}px`, '--grid-scale': scale }}
       >
