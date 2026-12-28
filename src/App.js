@@ -4,10 +4,8 @@ import './App.css';
 import { string } from 'mathjs';
 
 function sanitizeExpression(expression) {
-  // 1. Приводим к нижнему регистру для единообразия и удаляем пробелы
   let normalized = expression.replace(/\s+/g, '').toLowerCase();
 
-  // 2. Заменяем математические операторы и константы
   normalized = normalized
     .replace(/\^/g, '**')
     .replace(/\b(\d+)([a-zA-Z])\b/g, '$1*$2')
@@ -106,7 +104,7 @@ function App() {
 
   const { width, height } = viewportSize;
 
-  const walidExpressionError = "Введите математически корректное выражение используя x и a"
+  const walidExpressionError = "Нужно математически корректное выражение использующее x или x и a"
 
   const functionColours = [
     '00aaff',
@@ -277,6 +275,15 @@ function App() {
     setOffsetY((prev) => prev + (mouseY - centerY) * (1 - scaleRatio));
   };
 
+  /*
+            <path
+            className="second-function-line"
+            d={secondSvgPath}
+            stroke={secondFunctionColour}
+            style={{ stroke: secondFunctionColour, '--second-function-color': secondFunctionColour }}
+          />
+  */
+
   return (
     <div className="app-shell">
       <div
@@ -309,20 +316,15 @@ function App() {
             stroke={functionColour}
             style={{ stroke: functionColour, '--function-color': functionColour }}
           />
-          <path
-            className="second-function-line"
-            d={secondSvgPath}
-            stroke={secondFunctionColour}
-            style={{ stroke: secondFunctionColour, '--second-function-color': secondFunctionColour }}
-          />
+
         </svg>
       </div>
 
       <aside className="function-panel">
         <h2>Графический калькулятор</h2>
-        <p>Введите математическую функцию</p>
+        <p>Введите чтото похоже на функцию</p>
         <label className="function-label" htmlFor="function-input">
-          f(x) =
+          Y =
         </label>
 
         <input
@@ -355,7 +357,10 @@ function App() {
           />
           <strong>{parameterA.toFixed(1)}</strong>
         </label>
-        <p className="function-hint">Примеры: x^2, x2 + 3, ax, sin(ax), log(a)</p>
+        <p className="function-hint">как пример: x^2, x2 + 3, ax, sin(ax), log(a)</p>
+        
+        <p></p>
+        <p className="function-hint"> Сделал Portality/urtalita</p>
       </aside>
     </div>
   );
