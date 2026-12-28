@@ -171,3 +171,19 @@
   min-width: 36px;
   text-align: right;
 }
+
+@media (max-width: 768px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .grid-stage {
+    min-height: 60vh;
+  }
+
+  .function-panel {
+    width: auto;
+    border-left: 0;
+    border-top: 5px solid rgba(255, 255, 255, 0.12);
+  }
+}
