@@ -3,10 +3,12 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import './App.css';
 import { string } from 'mathjs';
 
-function sanitizeExpression(expression) {
+function getExpression(expression) {
   let normalized = expression.replace(/\s+/g, '').toLowerCase();
 
   normalized = normalized
+    .replace(/\³/g, '**3')
+    .replace(/\²/g, '**2')
     .replace(/\^/g, '**')
     .replace(/\b(\d+)([a-zA-Z])\b/g, '$1*$2')
     .replace(/\bax\b/g, 'a*x')
@@ -147,7 +149,7 @@ function App() {
 
   const mathFunction = useMemo(() => {
     try {
-      const safeExpression = sanitizeExpression(functionExpression);
+      const safeExpression = getExpression(functionExpression);
       const compiled = (x) => {
         // eslint-disable-next-line no-new-func
         const evaluate = new Function('x', 'a', `return (${safeExpression});`);
@@ -163,7 +165,7 @@ function App() {
 
   const secondMathFunction = useMemo(() => {
     try {
-      const safeExpression = sanitizeExpression(secondFunctionExpression);
+      const safeExpression = getExpression(secondFunctionExpression);
       const compiled = (x) => {
         // eslint-disable-next-line no-new-func
         const evaluate = new Function('x', 'a', `return (${safeExpression});`);
